@@ -74,11 +74,11 @@ test('R7 frühes Skript: eingebettet Klasse embedded, Direktaufruf leitet auf /#
 
 test('R7b Aufbau wie die Archiv-Seite: sitenav, header, meta-row, footer', () => {
   const html = read(PAGES.home);
-  const nav = (html.match(/<nav class="sitenav"[\s\S]*?<\/nav>/) || [''])[0];
-  assert.ok(nav, 'nav.sitenav fehlt');
+  const nav = (html.match(/<div class="sitenav">[\s\S]*?<\/nav>\s*<\/div>/) || [''])[0];
+  assert.ok(nav, 'div.sitenav fehlt');
   assert.match(nav, /<a class="back" href="https:\/\/studio\.luport\.de\/"/);
   assert.match(nav, /<a class="brand" href="https:\/\/luport\.de\/"[^>]*>.*Luport<\/a>/);
-  assert.match(nav, /<span class="crumb">Luport Studio \/ Max Margin<\/span>/);
+  assert.match(nav, /<nav class="crumbs" aria-label="Breadcrumb">/); // Luport / Studio / Max Margin (tests\/breadcrumb.test.mjs)
   const header = (html.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   assert.match(header, /<p class="eyebrow">YouTube · @maxmarginexplains<\/p>/);
   assert.match(header, /class="langtoggle"[\s\S]*data-set-lang="de"[\s\S]*data-set-lang="en"/);
