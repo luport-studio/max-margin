@@ -1,4 +1,4 @@
-// Prüfungen der Max-Margin-Seite (R1–R10 aus der Spec). Ohne Abhängigkeiten: `npm test`.
+// Prüfungen der Max-Margin-Seite (Layout wie die Archiv-Seite, Detailseite im Studio-Viewer). Ohne Abhängigkeiten: `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -9,7 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHANNEL = 'https://www.youtube.com/@maxmarginexplains';
 const PAGES = { home: 'index.html' };
 const IMPRESSUM = 'https://luport.de/impressum.html';
-const DATENSCHUTZ = '../privacy/#social-media'; // Datenschutzerklärung der Studio-Startseite (gleiche Domain)
+const DATENSCHUTZ = 'https://studio.luport.de/privacy/'; // Datenschutzerklärung von Luport Studio
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const textOf = (html) =>
@@ -31,10 +31,13 @@ test('R1 Kanalseite verlinkt den YouTube-Kanal und heißt Max Margin', () => {
   assert.ok(attrs(html, 'href').includes(CHANNEL), 'Link zum Kanal fehlt');
 });
 
-test('R2 Footer verlinkt das Luport-Impressum und den Social-Media-Abschnitt der Studio-Datenschutzerklärung', () => {
-  const hrefs = attrs(footerOf(read(PAGES.home)), 'href');
+test('R2 Footer (p.legal-links) verlinkt Luport-Impressum und Studio-Datenschutz', () => {
+  const legal = (footerOf(read(PAGES.home)).match(/<p class="legal-links">[\s\S]*?<\/p>/) || [''])[0];
+  assert.ok(legal, 'p.legal-links fehlt');
+  for (const l of ['Impressum', 'Datenschutz', 'Legal notice', 'Privacy policy']) assert.ok(legal.includes(l), `${l} fehlt`);
+  const hrefs = attrs(legal, 'href');
   assert.ok(hrefs.includes(IMPRESSUM), 'Impressum-Link fehlt');
-  assert.ok(hrefs.includes(DATENSCHUTZ), 'Datenschutz-Link (#social-media) fehlt');
+  assert.ok(hrefs.includes(DATENSCHUTZ), 'Datenschutz-Link fehlt');
 });
 
 test('R3 keine eigenen Rechtsseiten mehr (Impressum auf luport.de, Datenschutz auf der Studio-Startseite)', () => {
@@ -63,8 +66,27 @@ test('R6 keine externen Requests beim Laden', () => {
   }
 });
 
-test('R7 keine Weiterleitung (Links aus Instagram/Facebook landen direkt hier)', () => {
-  assert.doesNotMatch(read(PAGES.home), /location\.(replace|assign)|location\.href\s*=|http-equiv="refresh"/i);
+test('R7 frühes Skript: eingebettet Klasse embedded, Direktaufruf leitet auf /#max-margin', () => {
+  const head = (read(PAGES.home).match(/<head>[\s\S]*?<\/head>/) || [''])[0];
+  assert.match(head, /classList\.add\('embedded'\)/);
+  assert.match(head, /location\.replace\(location\.origin\+'\/#max-margin'\)/);
+});
+
+test('R7b Aufbau wie die Archiv-Seite: sitenav, header, meta-row, footer', () => {
+  const html = read(PAGES.home);
+  const nav = (html.match(/<nav class="sitenav"[\s\S]*?<\/nav>/) || [''])[0];
+  assert.ok(nav, 'nav.sitenav fehlt');
+  assert.match(nav, /<a class="back" href="https:\/\/studio\.luport\.de\/"/);
+  assert.match(nav, /<a class="brand" href="https:\/\/luport\.de\/"[^>]*>.*Luport<\/a>/);
+  assert.match(nav, /<span class="crumb">Luport Studio \/ Max Margin<\/span>/);
+  const header = (html.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
+  assert.match(header, /<p class="eyebrow">YouTube · @maxmarginexplains<\/p>/);
+  assert.match(header, /class="langtoggle"[\s\S]*data-set-lang="de"[\s\S]*data-set-lang="en"/);
+  assert.match(header, /<h1 class="hero">Max <span class="accent">Margin<\/span><\/h1>/);
+  assert.match(header, /<p class="hero-sub">Behind every price tag is a business model\.<\/p>/);
+  assert.match(header, /<div class="meta-row">[\s\S]*class="tag"/);
+  assert.match(html, /<a class="ytlink" href="https:\/\/www\.youtube\.com\/@maxmarginexplains"/);
+  assert.match(html, /<p class="note">/);
 });
 
 test('R8 alle internen Links zeigen auf Vorhandenes, nur relative Pfade', () => {
@@ -85,9 +107,4 @@ test('R9 mobil lesbar: viewport und lang', () => {
   const html = read(PAGES.home);
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(html, /<html lang="de"/);
-});
-
-test('R10 Rechtslinks der Kanalseite bleiben im Studio-Viewer sichtbar', () => {
-  const footer = footerOf(read(PAGES.home));
-  assert.doesNotMatch(footer, /class="[^"]*\b(legal-links|footer-legal)\b/, 'Klasse wird von der Studio-Hülle ausgeblendet');
 });

@@ -7,14 +7,16 @@
 <meta name="description" content="Max Margin erklärt Geschäftsmodelle: Preise, Gebühren und Abos. YouTube-Kanal @maxmarginexplains. / Max Margin explains business models: prices, fees and subscriptions.">
 <link rel="stylesheet" href="css/style.css">
 <script>
-/* Sprache und Einbettung im Luport-Studio-Viewer erkennen (keine Weiterleitung: Links von Instagram/Facebook landen hier direkt) */
+/* Frühe Erkennung: Seite läuft im iframe des Luport-Studio-Viewers */
 (function(){
   var d=document.documentElement;
   var framed=true;try{framed=window.self!==window.top;}catch(e){}
   var l=null;try{l=localStorage.getItem('luport-lang');}catch(e){}
   if(l!=='de'&&l!=='en')l=(navigator.language||'de').slice(0,2)==='en'?'en':'de';
   d.lang=l;
-  if(framed)d.classList.add('embedded');
+  if(framed){d.classList.add('embedded');return;}
+  /* Direktaufruf: wie alle Detailseiten im Viewer der Startseite öffnen */
+  if(/^https?:$/.test(location.protocol))location.replace(location.origin+'/#max-margin');
 })();
 </script>
 </head>
@@ -22,9 +24,9 @@
 
 <nav class="sitenav" aria-label="Luport">
   <div class="wrap">
+    <a class="back" href="https://studio.luport.de/" target="_top"><span aria-hidden="true">‹</span> <span data-lang="de">Zurück</span><span data-lang="en">Back</span></a>
     <a class="brand" href="https://luport.de/" target="_top"><span class="dot"></span> Luport</a>
-    <a href="https://studio.luport.de/" target="_top">Luport Studio</a>
-    <span class="crumb">/ Max Margin</span>
+    <span class="crumb">Luport Studio / Max Margin</span>
   </div>
 </nav>
 
@@ -38,7 +40,14 @@
       </div>
     </div>
     <h1 class="hero">Max <span class="accent">Margin</span></h1>
-    <p class="tagline"><span class="tag">€</span> Behind every price tag is a business model.</p>
+    <p class="hero-sub">Behind every price tag is a business model.</p>
+    <div class="meta-row">
+      <span class="tag" data-lang="de">Geschäftsmodelle</span><span class="tag" data-lang="en">Business models</span>
+      <span class="tag" data-lang="de">Preise</span><span class="tag" data-lang="en">Prices</span>
+      <span class="tag" data-lang="de">Gebühren</span><span class="tag" data-lang="en">Fees</span>
+      <span class="tag" data-lang="de">Abos</span><span class="tag" data-lang="en">Subscriptions</span>
+      <span class="tag">YouTube</span>
+    </div>
   </div>
 </header>
 
@@ -47,19 +56,11 @@
     <div class="wrap narrow">
       <p class="lead" data-lang="de">Max Margin erklärt Geschäftsmodelle: Preise, Gebühren und Abos.</p>
       <p class="lead" data-lang="en">Max Margin explains business models: prices, fees and subscriptions.</p>
-      <ul class="topics">
-        <li data-lang="de">Preise</li><li data-lang="en">Prices</li>
-        <li data-lang="de">Gebühren</li><li data-lang="en">Fees</li>
-        <li data-lang="de">Abos</li><li data-lang="en">Subscriptions</li>
-      </ul>
-      <p class="note" data-lang="de">„Max Margin“ ist eine erfundene, KI-animierte Figur. Stimme und Bilder der Videos werden mit KI erzeugt und sind als solche gekennzeichnet. Die Videos erklären Geschäftsmodelle und sind keine Anlage-, Finanz- oder Rechtsberatung.</p>
-      <p class="note" data-lang="en">Max Margin is a fictional, AI-animated host. Voice and visuals are AI-generated and labelled as such. The videos explain business models and are not financial, investment or legal advice.</p>
-      <p>
-        <a class="cta" href="https://www.youtube.com/@maxmarginexplains" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span data-lang="de">Zum YouTube-Kanal</span><span data-lang="en">Watch on YouTube</span>
-        </a>
+      <p class="note">
+        <span data-lang="de">„Max Margin“ ist eine erfundene, KI-animierte Figur. Stimme und Bilder der Videos werden mit KI erzeugt und sind als solche gekennzeichnet. Die Videos erklären Geschäftsmodelle und sind keine Anlage-, Finanz- oder Rechtsberatung.</span>
+        <span data-lang="en">Max Margin is a fictional, AI-animated host. Voice and visuals are AI-generated and labelled as such. The videos explain business models and are not financial, investment or legal advice.</span>
       </p>
+      <p><a class="ytlink" href="https://www.youtube.com/@maxmarginexplains" target="_blank" rel="noopener"><span data-lang="de">Zum YouTube-Kanal</span><span data-lang="en">Watch on YouTube</span></a></p>
     </div>
   </section>
 </main>
@@ -67,7 +68,7 @@
 <footer>
   <div class="wrap">
     <p>Max Margin · YouTube @maxmarginexplains</p>
-    <p class="channel-legal"><a href="https://luport.de/impressum.html" target="_top"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span></a> · <a href="../privacy/#social-media" target="_top"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a></p>
+    <p class="legal-links"><span data-lang="de"><a href="https://luport.de/impressum.html" target="_top">Impressum</a> · <a href="https://studio.luport.de/privacy/" target="_top">Datenschutz</a></span><span data-lang="en"><a href="https://luport.de/impressum.html" target="_top">Legal notice</a> · <a href="https://studio.luport.de/privacy/" target="_top">Privacy policy</a></span></p>
   </div>
 </footer>
 

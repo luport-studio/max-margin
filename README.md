@@ -4,7 +4,7 @@ Website des YouTube-Kanals „Max Margin“ (https://www.youtube.com/@maxmargine
 
 - Wird als GitHub Project Page unter https://studio.luport.de/max-margin/ bereitgestellt (keine CNAME-Datei; die Domain hängt an luport-studio.github.io). Alle Pfade sind relativ.
 - Seite: `index.html`. Impressum und Datenschutz liegen zentral (siehe unten); der Footer verlinkt sie.
-- Keine Weiterleitung in den Studio-Viewer: Links aus Instagram und Facebook landen direkt auf der Seite.
+- Layout und Einbindung wie die anderen Studio-Detailseiten (Vorbild: archiv-der-letzten-geraeusche). Direktaufruf leitet in den Viewer der Startseite um: https://studio.luport.de/#max-margin.
 - Prüfungen: `npm test` (Node 20+, ohne Abhängigkeiten).
 - Lokal ansehen: `python3 -m http.server` im Ordner.
 
