@@ -1,0 +1,8 @@
+{
+  "name": "max-margin",
+  "private": true,
+  "description": "Website des YouTube-Kanals Max Margin (studio.luport.de/max-margin/)",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
