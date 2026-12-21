@@ -1,9 +1,9 @@
-/* Max Margin – Layout der Archiv-Seite (Luport Studio), Farben Max Margin (kein externer Request) */
+/* Max Margin – Layout der Archiv-Seite (Luport Studio); Farben aus dem Kanal-Branding: Gold #ffc63a (Banner/Münze), Creme #f0ede3 (Titelschrift), Navy #0f1f42 (Hintergrund) – kein externer Request */
 :root{
   --bg:#07080b;--bg-2:#0c0e13;
   --ink:#cfd3d8;--ink-dim:#8b929b;--ink-faint:#59606a;
-  --neon:#38e0a0;--neon-2:#ffc24a;--signal:#ffc24a;
-  --line:rgba(56,224,160,.16);--line-strong:rgba(56,224,160,.34);
+  --neon:#ffc63a;--neon-2:#f0ede3;--signal:#ffc63a;
+  --line:rgba(255,198,58,.16);--line-strong:rgba(255,198,58,.34);
   --maxw:980px;
 }
 *{box-sizing:border-box}
@@ -45,17 +45,27 @@ h1.hero .accent{display:block;font-weight:600;color:transparent;background:linea
 .hero-sub{margin:0;font-size:clamp(15px,2.2vw,19px);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
 .hero-sub::after{content:"";display:block;width:84px;height:2px;background:var(--signal);margin-top:14px;box-shadow:0 0 12px var(--signal)}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--neon);border:1px solid var(--line-strong);border-radius:5px;padding:5px 10px;background:rgba(56,224,160,.08)}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--neon);border:1px solid var(--line-strong);border-radius:5px;padding:5px 10px;background:rgba(255,198,58,.08)}
+
+/* Kanalbanner (statt Player, solange es kein Video gibt) */
+.player-sec{padding:8px 0 10px;border-bottom:0}
+.banner{margin:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:#0f1f42;box-shadow:0 30px 80px -40px rgba(255,198,58,.35)}
+.banner img{display:block;width:100%;height:auto}
+.videometa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:14px 0 0}
+.facts{font-size:13px;color:var(--ink-faint);letter-spacing:.04em}
+.points{margin:0 0 26px;padding-left:1.2em}
+.points li{margin:0 0 6px}
 
 /* Text */
 section{padding:44px 0;border-bottom:1px solid var(--line)}
 .lead{font-size:clamp(18px,2.4vw,21px);color:#e6e9ec;line-height:1.6;margin:0 0 26px}
 h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin:0 0 6px;font-weight:700}
 p{margin:0 0 16px}
-a{color:var(--neon-2);text-decoration:none;border-bottom:1px solid rgba(255,194,74,.35)}
+a{color:var(--neon-2);text-decoration:none;border-bottom:1px solid rgba(255,198,58,.35)}
 a:hover{border-color:var(--neon-2)}
-a.ytlink{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--neon);border:1px solid var(--line-strong);border-radius:999px;padding:9px 17px}
-a.ytlink:hover{background:rgba(56,224,160,.1);border-color:var(--neon)}
+a.ytlink{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--neon);border:1px solid var(--line-strong);border-radius:999px;padding:9px 17px}
+a.ytlink .yticon{width:1.35em;height:1.35em;fill:currentColor;flex:none}
+a.ytlink:hover{background:rgba(255,198,58,.1);border-color:var(--neon)}
 .note{display:inline-block;font-size:13px;letter-spacing:.06em;color:var(--ink-dim);border:1px solid var(--line);border-radius:5px;padding:4px 10px;margin-top:6px}
 .note span{display:inline}
 

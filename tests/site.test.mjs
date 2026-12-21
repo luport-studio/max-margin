@@ -108,3 +108,45 @@ test('R9 mobil lesbar: viewport und lang', () => {
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(html, /<html lang="de"/);
 });
+
+// Inhalt aus dem Kanal (Beschreibung, Banner) und Kanalfarben, Stand 21.12.2026
+const mainOf = (html) => (html.match(/<main>[\s\S]*?<\/main>/) || [''])[0];
+const langText = (html, l) =>
+  [...html.matchAll(new RegExp(`<([a-z0-9]+)[^>]*data-lang="${l}"[^>]*>([\\s\\S]*?)<\\/\\1>`, 'g'))].map((m) => textOf(m[2])).join(' ');
+
+test('R12 Inhalt: mindestens 600 Zeichen Text je Sprache im Hauptteil, mit Abschnitten', () => {
+  const m = mainOf(read(PAGES.home));
+  for (const l of ['de', 'en']) assert.ok(langText(m, l).length >= 600, `${l}: zu wenig Text (${langText(m, l).length})`);
+  assert.ok((m.match(/<h2/g) || []).length >= 2, 'mindestens zwei Zwischenüberschriften');
+  const t = textOf(m);
+  for (const s of ['follow the money', 'Behind every price tag is a business model', 'no financial advice', 'fact-checked'])
+    assert.ok(t.toLowerCase().includes(s.toLowerCase()), `Kanaltext fehlt: ${s}`);
+});
+
+test('R13 Kanalbanner lokal, mit Maßen und alt in DE und EN, kein iframe im HTML', () => {
+  const html = read(PAGES.home);
+  const img = (html.match(/<img[^>]*src="media\/channel-banner\.jpg"[^>]*>/) || [''])[0];
+  assert.ok(img, 'Banner-Bild fehlt');
+  assert.ok(existsSync(join(ROOT, 'media/channel-banner.jpg')), 'media/channel-banner.jpg fehlt');
+  assert.match(img, /width="\d+" height="\d+"/);
+  assert.match(img, /data-alt-de="[^"]+"/);
+  assert.match(img, /data-alt-en="[^"]+"/);
+  assert.doesNotMatch(html, /<iframe/i);
+});
+
+test('R14 Akzentfarben aus dem Kanal-Branding (Gold #ffc63a, Creme #f0ede3)', () => {
+  const css = read('css/style.css');
+  assert.match(css, /--neon:#ffc63a;/);
+  assert.match(css, /--neon-2:#f0ede3;/);
+  assert.match(css, /--signal:#ffc63a;/);
+});
+
+test('YouTube-Buttons (a.ytlink) mit Inline-SVG-Icon, aria-hidden, ohne externen Request', () => {
+  const page = readFileSync(join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'index.html'), 'utf8');
+  const links = [...page.matchAll(/<a class="ytlink"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.ok(links.length >= 2, 'mindestens zwei YouTube-Buttons');
+  for (const [, inner] of links) {
+    assert.match(inner, /^\s*<svg class="yticon" viewBox="0 0 24 24" aria-hidden="true"[^>]*>[\s\S]*?<\/svg>/, 'Icon fehlt');
+    assert.doesNotMatch(inner, /<use|href=|src=/, 'Icon lädt etwas nach');
+  }
+});

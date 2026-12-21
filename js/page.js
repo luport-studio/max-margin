@@ -9,6 +9,7 @@
     [].forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){
       b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===l?'true':'false');
     });
+    [].forEach.call(document.querySelectorAll('img[data-alt-'+l+']'),function(i){i.alt=i.getAttribute('data-alt-'+l);});
     document.title='Max Margin – Behind every price tag is a business model';
   }
   [].forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){
