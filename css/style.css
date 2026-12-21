@@ -30,8 +30,9 @@ html[lang="de"] [data-lang="en"],html[lang="en"] [data-lang="de"]{display:none!i
 .sitenav .crumbs{margin-right:auto;order:-1}
 /* breadcrumb (Grundgerüst, 21.12.2026): Luport / Bereich / Projekt; the brand is its first level */
 .crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;list-style:none;margin:0;padding:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--ink-dim)}
-.crumbs li{display:inline-flex;align-items:center;gap:12px}
-.crumbs li+li::before{content:"/";color:var(--ink-faint)}
+.crumbs li{display:inline-flex;align-items:center;gap:12px;position:static;padding:0;margin:0;color:inherit}
+.crumbs li::before{content:none}
+.crumbs li+li::before{content:"/";position:static;color:var(--ink-faint);font-weight:700}
 .crumbs a{color:var(--ink-dim);text-decoration:none;transition:color .25s}
 .crumbs a:hover{color:var(--neon)}
 .crumbs [aria-current]{color:var(--neon)}

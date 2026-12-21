@@ -38,6 +38,7 @@ test('Brotkrumen-Stil und volle Textbreite (Textspalte 1048 px wie die Detailsei
   const css = read(CSS);
   assert.match(css, /\.crumbs ol\{display:flex/);
   assert.match(css, /\.crumbs li\+li::before\{content:"\/"/);
+  assert.match(css, /\.crumbs li::before\{content:none\}/, 'globale Listenzeichen (›) nicht in den Brotkrumen');
   assert.match(css, /--maxw:1100px/);
   assert.match(css, /\.wrap\{max-width:var\(--maxw\);margin:0 auto;padding:0 26px\}/);
   assert.doesNotMatch(css, /max-width:720px/);
