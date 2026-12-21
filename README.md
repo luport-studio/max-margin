@@ -10,7 +10,7 @@ Website des YouTube-Kanals „Max Margin“ (https://www.youtube.com/@maxmargine
 
 Adresse / URL: https://studio.luport.de/max-margin/
 
-Impressum: https://luport.de/impressum.html (Abschnitt `#social-media`) · Datenschutz: https://studio.luport.de/privacy/ (Abschnitte `#social-media` und `#meta-app`)
+Impressum: https://luport.de/impressum.html (Abschnitt `#social-media`) · Datenschutz: https://luport.de/privacy.html#social-media (Abschnitte `#social-media` und `#meta-app`)
 
 © Luport. Alle Rechte vorbehalten. Der Code und die Inhalte dieses Repos sind öffentlich einsehbar, aber nicht frei lizenziert.
 © Luport. All rights reserved. The code and content of this repo are publicly viewable but not freely licensed.

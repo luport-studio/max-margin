@@ -9,7 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHANNEL = 'https://www.youtube.com/@maxmarginexplains';
 const PAGES = { home: 'index.html' };
 const IMPRESSUM = 'https://luport.de/impressum.html';
-const DATENSCHUTZ = 'https://studio.luport.de/privacy/'; // Datenschutzerklärung von Luport Studio
+const DATENSCHUTZ = 'https://luport.de/privacy.html#social-media'; // zentrale Datenschutzerklärung, Abschnitt Social Media (Nutzer, 21.12.2026)
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const textOf = (html) =>
@@ -149,4 +149,8 @@ test('YouTube-Buttons (a.ytlink) mit Inline-SVG-Icon, aria-hidden, ohne externen
     assert.match(inner, /^\s*<svg class="yticon" viewBox="0 0 24 24" aria-hidden="true"[^>]*>[\s\S]*?<\/svg>/, 'Icon fehlt');
     assert.doesNotMatch(inner, /<use|href=|src=/, 'Icon lädt etwas nach');
   }
+});
+
+test('kein alter Datenschutz-Link (Studio-Erklärung entfernt)', () => {
+  for (const p of ['index.html', 'README.md']) assert.ok(!read(p).includes('studio.luport.de/privacy'), p);
 });
